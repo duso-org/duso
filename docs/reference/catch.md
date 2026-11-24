@@ -14,7 +14,7 @@ end
 
 ## Description
 
-The `catch` clause catches errors thrown by the `try` block. The error variable receives the thrown value, which can be any type: a string (standard), object, array, number, etc. The `catch` block is optional—without it, errors propagate to the caller.
+The `catch` clause catches errors thrown by the `try` block. The error variable receives an [`error`](/docs/reference/error.md) value. Its `.message` is the thrown value, which can be any type: a string (standard), object, array, number, etc. The `catch` block is optional—without it, errors propagate to the caller.
 
 ## Examples
 
@@ -74,18 +74,18 @@ catch (err)
 end
 ```
 
-Accessing properties of an error object:
+Accessing properties of a thrown object:
 
 ```duso
 try
   validate_input(data)
 catch (err)
-  if err.code then
-    print("Error code: " + err.code)
-    print("Field: " + err.field)
-    print("Message: " + err.message)
+  if type(err.message) == "object" then
+    print("Error code: " + err.message.code)
+    print("Field: " + err.message.field)
+    print("Message: " + err.message.message)
   else
-    print("Error: " + err)
+    print("Error: " + err.message)
   end
 end
 ```

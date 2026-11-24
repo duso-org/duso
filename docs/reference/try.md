@@ -14,7 +14,7 @@ end
 
 ## Description
 
-The `try` block executes statements. If an error occurs, execution jumps to the `catch` block (if present) with the error message as a string. Without `catch`, errors propagate up to the caller.
+The `try` block executes statements. If an error occurs, execution jumps to the `catch` block (if present) with an [`error`](/docs/reference/error.md) value. Without `catch`, errors propagate up to the caller.
 
 ## Examples
 
@@ -61,14 +61,14 @@ end
 
 ## Error Variable
 
-The variable name in `catch (error_var)` receives the error message as a string:
+The variable name in `catch (error_var)` receives an [`error`](/docs/reference/error.md) value. Its `.message` is the thrown value and its `.stack` is the formatted stack trace:
 
 ```duso
 try
   result = 1 / 0
 catch (err)
-  print(type(err))  // "string"
-  print(err)        // "division by zero"
+  print(type(err))    // "error"
+  print(err.message)  // "division by zero"
 end
 ```
 

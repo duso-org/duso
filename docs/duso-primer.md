@@ -203,7 +203,7 @@ contains("HELLO", ~hello~, ignore_case = true)   // works on regex and string pa
 ```duso
 try
   data = load("config.json")
-catch (e)              // e is type "error" or whatever throw() passed
+catch (e)              // e is type "error"; e.message is what throw() passed
   print("Failed: " + e)
 end
 

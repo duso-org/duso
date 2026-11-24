@@ -368,7 +368,7 @@ TryCatchStatement = "try" { Statement } "catch" "(" Identifier ")" { Statement }
 
 #### 3.6.1 Throw
 
-`throw(value)` is a built-in function, not a keyword. It raises an error with `value` as the payload. If `value` is a string, it becomes the error message. If `value` is an object or other type, it is delivered as-is to the `catch` block.
+`throw(value)` is a built-in function, not a keyword. It raises an error with `value` as the payload. If `value` is a string, it becomes the error message. The `catch` variable is always an `error` value; the thrown value, whatever its type, is its `.message`.
 
 ### 3.7 Constructor Calls (Object and Array)
 
@@ -773,7 +773,7 @@ The following functions are available in every scope without import. Signatures 
 |`pop(arr: array) -> any`                                     |Remove and return last element. Mutates `arr`.                      |
 |`shift(arr: array) -> any`                                   |Remove and return first element. Mutates `arr`.                     |
 |`unshift(arr: array, values...: any) -> number`              |Prepend elements. Returns new length. Mutates `arr`.                |
-|`sort(arr: array [, cmp: function]) -> array`                |Sort in place. `cmp(a, b)` returns truthy if `a` should precede `b`.|
+|`sort(arr: array [, cmp: function]) -> array`                |Return a sorted copy; `arr` is unchanged. `cmp(a, b)` returns truthy if `a` should precede `b`.|
 |`map(arr: array, fn: function) -> array`                     |New array with `fn` applied to each element.                        |
 |`filter(arr: array, fn: function) -> array`                  |New array of elements where `fn` returns truthy.                    |
 |`reduce(arr: array, fn: function, init: any) -> any`         |Fold. `fn(accumulator, element)`.                                   |
@@ -787,7 +787,7 @@ The following functions are available in every scope without import. Signatures 
 |Signature                           |Description                          |
 |------------------------------------|-------------------------------------|
 |`type(value: any) -> string`        |Type name.                           |
-|`tonumber(value: any) -> number|nil`|Parse to number, or `nil` on failure.|
+|`tonumber(value: any) -> number`|Parse to number; `0` when the value cannot be parsed.|
 |`tostring(value: any) -> string`    |String representation.               |
 |`tobool(value: any) -> boolean`     |Truthiness coercion.                 |
 
