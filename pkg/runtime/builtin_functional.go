@@ -30,7 +30,7 @@ func builtinMap(evaluator *Evaluator, args map[string]any) (any, error) {
 		fnArgs := map[string]Value{"0": item}
 		retVal, err := evaluator.CallFunction(fn, fnArgs)
 		if err != nil {
-			return nil, fmt.Errorf("error in map function: %w", err)
+			return nil, err
 		}
 		result[i] = retVal
 	}
@@ -63,7 +63,7 @@ func builtinFilter(evaluator *Evaluator, args map[string]any) (any, error) {
 		fnArgs := map[string]Value{"0": item}
 		retVal, err := evaluator.CallFunction(fn, fnArgs)
 		if err != nil {
-			return nil, fmt.Errorf("error in filter function: %w", err)
+			return nil, err
 		}
 		if retVal.IsTruthy() {
 			result = append(result, item)
@@ -107,7 +107,7 @@ func builtinReduce(evaluator *Evaluator, args map[string]any) (any, error) {
 		}
 		retVal, err := evaluator.CallFunction(fn, fnArgs)
 		if err != nil {
-			return nil, fmt.Errorf("error in reduce function: %w", err)
+			return nil, err
 		}
 		accumulator = retVal
 	}
